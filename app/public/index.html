@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>StockPro — ระบบจัดการสินค้า</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- ========== SIDEBAR ========== -->
+<div class="layout">
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-icon">📦</div>
+      <div>
+        <div class="brand-name">StockPro</div>
+        <div class="brand-sub">ระบบจัดการสินค้า</div>
+      </div>
+    </div>
+
+    <nav class="nav">
+      <a class="nav-link active" href="#">
+        <span class="nav-icon">🏠</span> Dashboard
+      </a>
+      <a class="nav-link" href="#">
+        <span class="nav-icon">📋</span> สินค้าทั้งหมด
+      </a>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="connection-status" id="conn-status">
+        <span class="dot dot-red"></span> กำลังเชื่อมต่อ...
+      </div>
+    </div>
+  </aside>
+
+  <!-- ========== MAIN ========== -->
+  <main class="main">
+    <header class="topbar">
+      <div>
+        <h1 class="page-title">สินค้าและสต็อก</h1>
+        <p class="page-desc">จัดการข้อมูลสินค้า เพิ่ม แก้ไข ลบ ได้ทันที</p>
+      </div>
+      <button class="btn-add" id="btn-open-add">
+        <span>+</span> เพิ่มสินค้าใหม่
+      </button>
+    </header>
+
+    <!-- STAT CARDS -->
+    <div class="stats-grid">
+      <div class="stat-card purple">
+        <div class="stat-label">สินค้าทั้งหมด</div>
+        <div class="stat-number" id="stat-total">0</div>
+        <div class="stat-icon">📦</div>
+      </div>
+      <div class="stat-card blue">
+        <div class="stat-label">มูลค่าสต็อกรวม</div>
+        <div class="stat-number" id="stat-value">฿0</div>
+        <div class="stat-icon">💰</div>
+      </div>
+      <div class="stat-card green">
+        <div class="stat-label">สินค้าพร้อมขาย</div>
+        <div class="stat-number" id="stat-instock">0</div>
+        <div class="stat-icon">✅</div>
+      </div>
+      <div class="stat-card red">
+        <div class="stat-label">สินค้าหมดสต็อก</div>
+        <div class="stat-number" id="stat-outstock">0</div>
+        <div class="stat-icon">⚠️</div>
+      </div>
+    </div>
+
+    <!-- SEARCH + TABLE -->
+    <div class="table-card">
+      <div class="table-toolbar">
+        <h2 class="table-title">รายการสินค้าทั้งหมด</h2>
+        <div class="search-wrap">
+          <span class="search-icon">🔍</span>
+          <input type="text" id="search" placeholder="ค้นหาสินค้า..." class="search-input"/>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table id="product-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>ชื่อสินค้า</th>
+              <th>รายละเอียด</th>
+              <th>ราคา</th>
+              <th>สต็อก</th>
+              <th>สถานะ</th>
+              <th>จัดการ</th>
+            </tr>
+          </thead>
+          <tbody id="tbody">
+            <tr><td colspan="7" class="empty-row" id="table-msg">กำลังโหลด...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+</div>
+
+<!-- ========== MODAL ========== -->
+<div class="modal-overlay" id="modal" onclick="closeModalOutside(event)">
+  <div class="modal-box">
+    <div class="modal-header">
+      <h2 id="modal-title">เพิ่มสินค้าใหม่</h2>
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+
+    <form id="product-form" onsubmit="handleSubmit(event)">
+      <input type="hidden" id="edit-id"/>
+
+      <div class="form-group">
+        <label>ชื่อสินค้า <span class="req">*</span></label>
+        <input type="text" id="f-name" required placeholder="เช่น ปากกาลูกลื่น"/>
+      </div>
+
+      <div class="form-group">
+        <label>รายละเอียด</label>
+        <textarea id="f-desc" rows="2" placeholder="รายละเอียดสั้น ๆ (ไม่บังคับ)"></textarea>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>ราคา (฿) <span class="req">*</span></label>
+          <input type="number" id="f-price" required min="0" step="0.01" placeholder="0.00"/>
+        </div>
+        <div class="form-group">
+          <label>จำนวนสต็อก <span class="req">*</span></label>
+          <input type="number" id="f-stock" required min="0" placeholder="0"/>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn-cancel" onclick="closeModal()">ยกเลิก</button>
+        <button type="submit" class="btn-save" id="btn-save">💾 บันทึก</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- ========== TOAST ========== -->
+<div class="toast" id="toast"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
